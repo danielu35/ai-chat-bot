@@ -2,6 +2,14 @@ import axios from 'axios';
 import { useRef, useState } from 'react';
 import ChatInput, { type ChatFormData } from './ChatInput';
 import ChatMessages, { type Message } from './ChatMessages';
+import popSound from '../../assets/sounds/pop.mp3';
+import notificationSound from '../../assets/sounds/notification.mp3';
+
+const popAudio = new Audio(popSound);
+popAudio.volume = 0.5;
+
+const notificationAudio = new Audio(notificationSound);
+notificationAudio.volume = 0.5;
 
 type ChatResponse = {
    message: string;
@@ -18,6 +26,7 @@ const ChatBot = () => {
          setMessages((prev) => [...prev, { content: prompt, role: 'user' }]);
          setIsBotTyping(true);
          setError('');
+         popAudio.play();
 
          const { data } = await axios.post<ChatResponse>('/api/chat', {
             prompt,
@@ -28,6 +37,7 @@ const ChatBot = () => {
             { content: data.message, role: 'bot' },
          ]);
          setIsBotTyping(false);
+         notificationAudio.play();
       } catch (error) {
          console.error(error);
          setError('Something went wrong, try again!');
