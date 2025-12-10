@@ -2,7 +2,6 @@ import axios from 'axios';
 import { useRef, useState } from 'react';
 import ChatInput, { type ChatFormData } from './ChatInput';
 import ChatMessages, { type Message } from './ChatMessages';
-import TypingIndicator from './TypingIndicator';
 
 type ChatResponse = {
    message: string;
@@ -41,7 +40,6 @@ const ChatBot = () => {
       <div className="flex flex-col h-full">
          <div className="flex flex-col flex-1 gap-4 mb-10 overflow-y-auto">
             <ChatMessages messages={messages} isBotTyping={isBotTyping} />
-
             {error && <p className="text-red-500">{error}</p>}
          </div>
          <ChatInput onSubmit={onSubmit} />

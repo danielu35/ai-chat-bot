@@ -33,7 +33,7 @@ const ChatMessages = ({ messages, isBotTyping }: ChatMessagesProps) => {
                key={index}
                onCopy={onCopy}
                ref={index === messages.length - 1 ? lastMessageRef : null}
-               className={`px-3 p-1 rounded-3xl ${msg.role === 'user' ? 'bg-blue-500 text-white self-end' : 'bg-gray-300 text-black self-start px-6 py-2'}`}
+               className={`px-3 p-1 rounded-3xl mb-4 ${msg.role === 'user' ? 'bg-blue-500 text-white self-end max-w-3/4' : 'bg-gray-300 text-black self-start px-6 py-2 max-w-3/4'}`}
             >
                <ReactMarkdown>{msg.content}</ReactMarkdown>
             </div>
